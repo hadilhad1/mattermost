@@ -32,6 +32,10 @@ spec:
               value: {{ .Values.mattermost.siteUrl | quote }}
             - name: MM_SERVICESETTINGS_LISTENADDRESS
               value: ":{{ .Values.mattermost.service.targetPort }}"
+            - name: MM_PLUGINSETTINGS_ENABLE
+              value: "true"
+            - name: MM_PLUGINSETTINGS_ENABLEUPLOADS
+              value: "true"
           volumeMounts:
             - name: mattermost-data
               mountPath: /mattermost/data
