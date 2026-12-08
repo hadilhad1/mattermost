@@ -1,0 +1,7 @@
+apiVersion: v2
+name: mattermost-selfhosted
+description: Self-contained open-source Mattermost Team Edition + PostgreSQL for MicroK8s
+type: application
+version: 1.0.0
+appVersion: "12.1.1"
+

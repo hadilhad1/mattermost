@@ -1,0 +1,14 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ .Release.Name }}-mattermost
+  namespace: {{ .Values.namespace | default .Release.Namespace }}
+spec:
+  type: {{ .Values.mattermost.service.type }}
+  selector:
+    app: {{ .Release.Name }}-mattermost
+  ports:
+    - name: http
+      port: {{ .Values.mattermost.service.port }}
+      targetPort: {{ .Values.mattermost.service.targetPort }}
+

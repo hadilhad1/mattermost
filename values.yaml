@@ -1,0 +1,36 @@
+namespace: mattermost
+
+mattermost:
+  image:
+    repository: mattermost/mattermost-team-edition
+    tag: "12.1.1"
+    pullPolicy: IfNotPresent
+  service:
+    type: ClusterIP
+    port: 8065
+    targetPort: 8065
+  storage:
+    size: 10Gi
+    storageClass: microk8s-hostpath
+  siteUrl: "http://localhost:8065"
+
+postgres:
+  image:
+    repository: postgres
+    tag: "16-alpine"
+    pullPolicy: IfNotPresent
+  service:
+    type: ClusterIP
+    port: 5432
+    targetPort: 5432
+  auth:
+    database: mattermost
+    username: mmuser
+    password: mmpassword # Change this before deploying
+  storage:
+    size: 8Gi
+    storageClass: microk8s-hostpath
+
+ingress:
+  enabled: false
+
