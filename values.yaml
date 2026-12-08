@@ -2,8 +2,8 @@ namespace: mattermost
 
 mattermost:
   image:
-    repository: mattermost/mattermost-team-edition
-    tag: "12.1.1"
+    repository: rfzzz/mattermost-team-edition-arm
+    tag: "11.11.1"
     pullPolicy: IfNotPresent
   service:
     type: ClusterIP
